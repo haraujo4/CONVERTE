@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 import { ChevronRight, Check, BarChart, Users, Calendar, MessageSquare, Shield, ArrowRight, X } from 'lucide-react';
-
-/* Assets mapping - assumes images are in /public root */
 const images = {
   main: '/main.jpg',
   leads: '/leads.jpg',
@@ -12,16 +10,13 @@ const images = {
   reports: '/relatorio.jpg',
   monitor: '/monitor.jpg'
 };
-
 const ContactModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
-
   const handleSubmit = (e) => {
     e.preventDefault();
     alert("Obrigado pelo interesse! Entraremos em contato em breve.");
     onClose();
   };
-
   return (
     <div style={{
       position: 'fixed', top: 0, left: 0, width: '100%', height: '100%',
@@ -32,10 +27,8 @@ const ContactModal = ({ isOpen, onClose }) => {
         <button onClick={onClose} style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer' }}>
           <X size={24} />
         </button>
-
         <h2 style={{ marginBottom: '1.5rem', fontSize: '1.8rem' }}>Agende uma Demonstração</h2>
         <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>Preencha seus dados e nossa equipe entrará em contato.</p>
-
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <input type="text" placeholder="Nome Completo" required style={{ padding: '0.8rem', borderRadius: '8px', background: 'var(--input-bg)', border: '1px solid var(--border-color)', color: 'white' }} />
           <input type="email" placeholder="Email Corporativo" required style={{ padding: '0.8rem', borderRadius: '8px', background: 'var(--input-bg)', border: '1px solid var(--border-color)', color: 'white' }} />
@@ -44,14 +37,11 @@ const ContactModal = ({ isOpen, onClose }) => {
             <input type="text" placeholder="Melhor Horário" style={{ padding: '0.8rem', borderRadius: '8px', background: 'var(--input-bg)', border: '1px solid var(--border-color)', color: 'white' }} />
           </div>
           <input type="text" placeholder="Nome da Empresa / Escola" required style={{ padding: '0.8rem', borderRadius: '8px', background: 'var(--input-bg)', border: '1px solid var(--border-color)', color: 'white' }} />
-
           <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', color: 'var(--text-secondary)' }}>
             <input type="checkbox" style={{ accentColor: 'var(--color-primary)' }} />
             Receber contato via WhatsApp
           </label>
-
           <textarea placeholder="Observações (Opcional)" rows="3" style={{ padding: '0.8rem', borderRadius: '8px', background: 'var(--input-bg)', border: '1px solid var(--border-color)', color: 'white', resize: 'vertical' }}></textarea>
-
           <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
             <button type="button" onClick={onClose} style={{ flex: 1, padding: '1rem', borderRadius: '8px', background: 'transparent', border: '1px solid var(--border-color)', color: 'white', cursor: 'pointer' }}>
               Cancelar
@@ -65,7 +55,6 @@ const ContactModal = ({ isOpen, onClose }) => {
     </div>
   );
 };
-
 const NavBar = ({ onOpenModal }) => (
   <nav style={{
     position: 'fixed',
@@ -96,7 +85,6 @@ const NavBar = ({ onOpenModal }) => (
     </div>
   </nav>
 );
-
 const Hero = ({ onOpenModal }) => (
   <section id="about" style={{ paddingTop: '160px', paddingBottom: '80px', textAlign: 'center', position: 'relative' }}>
     <div className="container">
@@ -122,8 +110,7 @@ const Hero = ({ onOpenModal }) => (
           </a>
         </div>
       </div>
-
-      {/* Hero Image */}
+      {}
       <div className="animate-fade-in" style={{ animationDelay: '0.2s', position: 'relative' }}>
         <div style={{
           position: 'absolute', top: -50, left: '50%', transform: 'translateX(-50%)',
@@ -139,7 +126,6 @@ const Hero = ({ onOpenModal }) => (
     </div>
   </section>
 );
-
 const Feature = ({ title, desc, img, reverse, points }) => (
   <div style={{ padding: '5rem 0' }}>
     <div className="container" style={{ display: 'flex', alignItems: 'center', gap: '4rem', flexDirection: reverse ? 'row-reverse' : 'row' }}>
@@ -163,15 +149,12 @@ const Feature = ({ title, desc, img, reverse, points }) => (
     </div>
   </div>
 );
-
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-
   return (
     <div className="landing-page" style={{ overflowX: 'hidden' }}>
       <NavBar onOpenModal={() => setIsModalOpen(true)} />
       <Hero onOpenModal={() => setIsModalOpen(true)} />
-
       <section id="features" style={{ background: 'linear-gradient(to bottom, var(--bg-primary), #050a14)', paddingBottom: '4rem' }}>
         <Feature
           title="Gestão de Leads Impecável"
@@ -243,7 +226,6 @@ function App() {
           ]}
         />
       </section>
-
       <section style={{ padding: '6rem 0', textAlign: 'center', borderTop: '1px solid var(--border-color)', background: 'var(--bg-surface)' }}>
         <div className="container">
           <h2 style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '1rem' }}>
@@ -258,7 +240,6 @@ function App() {
           </div>
         </div>
       </section>
-
       <footer style={{ padding: '4rem 0', borderTop: '1px solid var(--border-color)', background: '#050a14' }}>
         <div className="container" style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
           <div style={{ marginBottom: '2rem' }}>
@@ -272,10 +253,8 @@ function App() {
           <p>&copy; {new Date().getFullYear()} Converta Tecnologia Educacional. Todos os direitos reservados.</p>
         </div>
       </footer>
-
       <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </div>
   );
 }
-
 export default App;
