@@ -1,0 +1,138 @@
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   // TELEMARKETING, RECEPCAO, VENDAS, GESTOR
+  avatar    String?  // URL to profile picture
+  status    String   @default("OFFLINE") // ONLINE, OFFLINE
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  leads        Lead[] @relation("LeadOperator")
+  sales        Lead[] @relation("LeadSeller")
+  appointments Appointment[]
+  calledAppointments Appointment[] @relation("AppointmentCaller")
+  interactions Interaction[]
+  sentMessages     Message[] @relation("SentMessages")
+  receivedMessages Message[] @relation("ReceivedMessages")
+  uploadedGifs     Gif[]
+}
+
+model Lead {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String?
+  phone        String
+  origin       String?
+  type         String   // NOVO, RETRABALHADO
+  status       String   // MATRICULADO, NAO_MATRICULADO, EM_ANDAMENTO
+  createdAt    DateTime @default(now())
+  observation  String?  // Initial observation or main note
+  
+  // Enrollment Fields
+  contractValue    Float?
+  firstPaymentDate DateTime?
+  studentCode      String?
+  classId          String?
+  classStartDate   DateTime?
+  matriculationDate DateTime?
+
+  operatorId   Int?
+  operator     User?    @relation("LeadOperator", fields: [operatorId], references: [id])
+  
+  sellerId     Int?
+  seller       User?    @relation("LeadSeller", fields: [sellerId], references: [id])
+  
+  appointments Appointment[]
+  interactions Interaction[]
+}
+
+model Appointment {
+  id        Int      @id @default(autoincrement())
+  date      DateTime
+  code      String   @unique
+  status    String   // AGENDADO, AGUARDANDO, ATENDIMENTO, FINALIZADO, NAO_COMPARECEU
+  createdAt DateTime @default(now())
+
+  leadId    Int
+  lead      Lead     @relation(fields: [leadId], references: [id])
+
+  sellerId  Int?
+  seller    User?    @relation(fields: [sellerId], references: [id])
+
+  calledAt  DateTime? // When the appointment was called on the monitor
+  calledBy  Int?     // User who called the appointment
+  caller    User?    @relation("AppointmentCaller", fields: [calledBy], references: [id])
+}
+
+
+model Interaction {
+  id          Int      @id @default(autoincrement())
+  content     String
+  type        String   // CONTACT, NOTES
+  createdAt   DateTime @default(now())
+
+  leadId      Int
+  lead        Lead     @relation(fields: [leadId], references: [id])
+
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id])
+}
+
+model Message {
+  id         Int      @id @default(autoincrement())
+  content    String
+  createdAt  DateTime @default(now())
+
+  senderId   Int
+  sender     User     @relation("SentMessages", fields: [senderId], references: [id])
+  
+  // Denormalized fields for simple chat references
+  senderName String?
+  senderType String?
+
+  // File Attachment
+  fileUrl    String?
+  fileName   String?
+  fileType   String?
+
+  receiverId Int?
+  receiver   User?    @relation("ReceivedMessages", fields: [receiverId], references: [id])
+}
+
+model LeadOrigin {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model LeadType {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Gif {
+  id        Int      @id @default(autoincrement())
+  title     String?
+  filename  String
+  path      String
+  url       String   // Full URL or relative path for frontend
+  createdAt DateTime @default(now())
+  
+  uploaderId Int?
+  uploader   User?   @relation(fields: [uploaderId], references: [id])
+}

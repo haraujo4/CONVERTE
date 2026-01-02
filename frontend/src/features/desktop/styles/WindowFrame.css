@@ -1,0 +1,167 @@
+.window {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 600px;
+    height: 400px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s, width 0.2s, height 0.2s, transform 0.1s;
+}
+
+.window.maximized {
+    border-radius: 0;
+    border: none;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    transform: none !important;
+}
+
+.window.active {
+    border-color: var(--color-primary);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.window-header {
+    height: 40px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem;
+    cursor: grab;
+    user-select: none;
+}
+
+.window.maximized .window-header {
+    cursor: default;
+}
+
+.window.active .window-header {
+    background: linear-gradient(to right, rgba(37, 99, 235, 0.1), transparent);
+}
+
+.window-header:active {
+    cursor: grabbing;
+}
+
+.window-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.window-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.control-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.control-btn.close:hover {
+    background: var(--color-error);
+    color: white;
+}
+
+.window-content {
+    flex: 1;
+    overflow: auto;
+    padding: 0;
+    /* Let inner content handle padding if needed, usually cleaner for full-width modules */
+    position: relative;
+}
+
+/* Resize Handles */
+.resize-handle {
+    position: absolute;
+    z-index: 10;
+}
+
+.resize-n,
+.resize-s {
+    width: 100%;
+    height: 6px;
+    cursor: ns-resize;
+}
+
+.resize-e,
+.resize-w {
+    width: 6px;
+    height: 100%;
+    cursor: ew-resize;
+}
+
+.resize-n {
+    top: 0;
+    left: 0;
+}
+
+.resize-s {
+    bottom: 0;
+    left: 0;
+}
+
+.resize-e {
+    top: 0;
+    right: 0;
+}
+
+.resize-w {
+    top: 0;
+    left: 0;
+}
+
+.resize-ne,
+.resize-nw,
+.resize-se,
+.resize-sw {
+    width: 12px;
+    height: 12px;
+}
+
+.resize-ne {
+    top: 0;
+    right: 0;
+    cursor: nesw-resize;
+}
+
+.resize-nw {
+    top: 0;
+    left: 0;
+    cursor: nwse-resize;
+}
+
+.resize-se {
+    bottom: 0;
+    right: 0;
+    cursor: nwse-resize;
+}
+
+.resize-sw {
+    bottom: 0;
+    left: 0;
+    cursor: nesw-resize;
+}
